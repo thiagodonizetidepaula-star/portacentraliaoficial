@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import {createStudioAi, studioOperator} from './studio-ai.js';
 import {createStudioBrand} from './studio-brand-api.js';
 import {createPrivateProposals} from './private-proposals.mjs';
-import {buildSiteModels, pinterestRef, readPinterestMeta} from './site-models.mjs';
 const port=process.env.PORT||3000;
 const LIMIT=50;
 // Cota persistente e atômica no Supabase, só para o operador autorizado.
@@ -98,19 +97,6 @@ http.createServer(async(req,res)=>{
   return privateProposals(req,res,u.pathname);
  }
  if(u.pathname.startsWith('/api/studio/brand/'))return studioBrand(req,res,u.pathname);
-
- if(u.pathname==='/api/site-models'&&req.method==='POST'){
-  // Gratuito: gera 2 modelos localmente. Só o link do Pinterest (oEmbed público) é consultado, sem IA e sem custo.
-  if(!getToken(req))return json(res,401,{error:'Entre com sua conta para gerar os modelos.'});
-  const chunks=[];let size=0;
-  for await(const part of req){size+=part.length;if(size>24*1024)return json(res,413,{error:'Dados grandes demais.'});chunks.push(part)}
-  let input;try{input=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return json(res,400,{error:'JSON inválido.'})}
-  if(!input||typeof input!=='object'||!input.company||typeof input.company!=='object')return json(res,400,{error:'Informe os dados da empresa.'});
-  const ref=input.pinterestUrl?pinterestRef(input.pinterestUrl):null;
-  if(input.pinterestUrl&&!ref)return json(res,400,{error:'Cole um link válido do Pinterest (https://pinterest.com/...).'});
-  const meta=ref?await readPinterestMeta(ref):{};
-  return json(res,200,{reference:ref?{url:ref.url,kind:ref.kind,title:meta.title||''}:null,models:buildSiteModels(input.company,{meta,overrides:{accent:input.accent,keywords:input.keywords}})});
- }
  if(u.pathname.startsWith('/api/studio/ai/'))return studioAi(req,res,u.pathname);
  if(u.pathname.startsWith(versionPath)){
   if(req.method==='HEAD')return publicationVersion(res,u.pathname.slice(versionPath.length));
@@ -155,7 +141,6 @@ http.createServer(async(req,res)=>{
   '/studio-premium-art.js':['./studio-premium-art.js','text/javascript; charset=utf-8'],
   '/studio-composition.js':['./studio-composition.js','text/javascript; charset=utf-8'],
   '/studio-flow.js':['./studio-flow.js','text/javascript; charset=utf-8'],
-  '/studio-models.js':['./studio-models.js','text/javascript; charset=utf-8'],
   '/studio-brand.js':['./studio-brand.js','text/javascript; charset=utf-8'],
   '/studio-publish.js':['./studio-publish.js','text/javascript; charset=utf-8'],
   '/studio-private.js':['./studio-private.js','text/javascript; charset=utf-8'],
