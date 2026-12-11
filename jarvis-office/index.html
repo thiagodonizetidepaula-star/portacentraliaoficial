@@ -4,7 +4,7 @@
 .atlas-clock{display:flex;align-items:center;gap:9px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.atlas-clock strong{font-size:18px;letter-spacing:1px;color:#c6e6ff}.atlas-clock small{font-size:10px;letter-spacing:0}.atlas-panel{grid-column:1/-1;padding:18px;border-color:#2e354d;background:linear-gradient(150deg,#151b2a,#10131f)}.atlas-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.atlas-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#8eb4d6}.atlas-head h2{font-size:20px;margin:4px 0}.atlas-scroll{overflow:auto;max-height:440px}.atlas-table{width:100%;border-collapse:collapse;text-align:left;min-width:590px}.atlas-table th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a1b6d2;background:#111724;position:sticky;top:0}.atlas-table td,.atlas-table th{padding:10px 9px;border-bottom:1px solid #273043}.atlas-table td:first-child{min-width:170px}.atlas-chip{font-size:11px;font-weight:600;white-space:nowrap;display:inline-block;padding:4px 8px;border-radius:5px;background:#293347;color:#d9e5f3}.atlas-chip[data-status=concluida]{background:#183e32;color:#94e5b8}.atlas-chip[data-status=pendente]{background:#463b20;color:#f5d68b}.atlas-chip[data-status=remanejada]{background:#2e354a;color:#b7c6e0}.atlas-chip[data-status=a_confirmar]{background:#442e47;color:#edc4ef}.atlas-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.atlas-person{background:#101725;border:1px solid #2a3449;border-radius:10px;padding:12px}.atlas-person h3{margin:0 0 3px;font-size:15px}.atlas-person ul{list-style:none;margin:10px 0 0;padding:0}.atlas-person li{border-top:1px solid #273043;padding:8px 0;font-size:13px;overflow-wrap:anywhere}.atlas-person li small{display:block;margin-top:4px}.atlas-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.atlas-metric{background:#101725;border:1px solid #2a3449;padding:12px;border-radius:9px}.atlas-metric strong{display:block;font-size:clamp(19px,3vw,30px);font-variant-numeric:tabular-nums;color:#d8ecff}.atlas-metric small{font-size:11px}.atlas-progress{height:12px;background:#293347;overflow:hidden;border-radius:6px;margin:15px 0 8px}.atlas-progress div{height:100%;width:0;background:#66c3a0;transition:width .35s}.atlas-note{font-size:12px;color:#a8b6cb;line-height:1.5}.atlas-empty{padding:14px 0;color:#a8b6cb}.atlas-live{font-size:12px;color:#a8b6cb}.atlas-clock-overlay{position:absolute;right:12px;top:12px;z-index:2;padding:7px 10px;background:#0a1524e8;border:1px solid #637c99;border-radius:7px;pointer-events:none}.atlas-clock-overlay strong{display:block;color:#e0edff;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:1px}.atlas-clock-overlay small{font-size:10px}.atlas-nav{display:flex;gap:7px;flex-wrap:wrap}.atlas-nav button{padding:7px 10px;font-size:12px}.atlas-panel h2{letter-spacing:.3px}@media(max-width:600px){.atlas-panel{padding:12px}.atlas-head h2{font-size:17px}.atlas-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-clock-overlay{top:42px;right:8px}.atlas-clock-overlay strong{font-size:15px}.atlas-people{grid-template-columns:1fr}.office .tools button{padding:6px 8px;font-size:11px}}
 .office{height:clamp(460px,62vh,820px)}.office .tools{max-width:calc(100% - 24px)}.office .tools select{background:#101726ee;font-size:11px;padding:7px;max-width:150px}.office .notice{max-width:70%;white-space:normal}.atlas-credits{position:absolute;right:9px;bottom:6px;font-size:9px;color:#c0cddd;background:#101726bb;padding:3px 5px;pointer-events:none}@media(max-width:600px){.office{height:490px}.office .tools{bottom:24px}.office .tools select{max-width:132px}}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <header><div><b>JARVIS</b><small>PORTAL CENTRAL IA • EXECUTIVE OFFICE</small></div><button id="mode">Tela cheia</button></header><main>
-<section class="card office other"><div id="world" style="width:100%;height:100%"></div><div class="notice" id="sceneStatus">Preparando escritório 3D…</div><div class="atlas-credits">Personagens GLB locais: Vinish.dev · CC BY 4.0</div><div class="atlas-clock-overlay"><strong id="atlasClock">--:--:--</strong><small id="atlasClockDate">Horário de Brasília</small></div><div class="tools"><button data-camera="office">Escritório</button><button data-camera="vision">Visão</button><button data-camera="jarvis">Telão Jarvis</button><button data-camera="meeting">Reunião</button><button data-camera="dayboard">Tarefas</button><button data-camera="staffboard">Equipe</button><button data-camera="resultboard">Resultado</button><button data-camera="coffee">Copa</button><button data-camera="restroom">Banheiro</button><select id="atlasQuality" aria-label="Qualidade gráfica"><option value="eco">Econômico</option><option value="high" selected>Alta definição</option><option value="ultra">Ultra HD</option></select><select id="atlasDeskCamera" aria-label="Mesa do funcionário"><option value="">Ver funcionário</option></select></div></section>
+<section class="card office other"><div id="world" style="width:100%;height:100%"></div><div class="notice" id="sceneStatus">Preparando escritório 3D…</div><div class="atlas-credits">Sala original do Visão · modelos Vinish.dev · CC BY 4.0</div><div class="atlas-clock-overlay"><strong id="atlasClock">--:--:--</strong><small id="atlasClockDate">Horário de Brasília</small></div><div class="tools"><button data-camera="office">Escritório</button><button data-camera="vision">Visão</button><button data-camera="jarvis">Telão Jarvis</button><button data-camera="meeting">Reunião</button><button data-camera="dayboard">Tarefas</button><button data-camera="staffboard">Equipe</button><button data-camera="resultboard">Resultado</button><button data-camera="coffee">Copa</button><button data-camera="restroom">Banheiro</button><select id="atlasQuality" aria-label="Qualidade gráfica"><option value="eco">Econômico</option><option value="high" selected>Alta definição</option><option value="ultra">Ultra HD</option></select><select id="atlasDeskCamera" aria-label="Mesa do funcionário"><option value="">Ver funcionário</option></select></div></section>
 <section class="card screen"><div class="screen-visual"><canvas id="core" width="1024" height="576" role="img" aria-label="Rosto holográfico do Jarvis"></canvas><div class="overlay">JARVIS / CENTRAL DE COMANDO</div><div class="state" id="state">● PRONTO PARA CONVERSAR</div></div><div class="console-controls"><div class="row"><input id="question" placeholder="Pergunte ao Jarvis…" autocomplete="off"><button class="primary" id="ask">Enviar</button><button id="mic" aria-label="Falar com Jarvis">🎙 Falar</button></div><div id="answer" aria-live="polite">Olá, Thiago. Estou pronto para receber suas instruções.</div><div class="quick-grid"><button data-quick="Qual tarefa pra hoje?">Tarefas de hoje</button><button data-quick="Quais tarefas foram concluídas?">Concluídas</button><button data-quick="Quantas tem pra amanhã?">Tarefas de amanhã</button><button data-quick="Qual tem mais potencial de vendas?">Potencial de vendas</button></div><div class="row" style="flex-wrap:wrap"><button id="brief">Resumo do dia</button><button id="openLibrary">Biblioteca de perguntas</button><button id="openVision">Central do Visão</button><label class="muted"><input type="checkbox" id="autoJarvis" checked> Responder em áudio automaticamente</label></div><details><summary>Personalizar rosto do Jarvis</summary><p class="muted">A imagem de referência está instalada em versão compacta. Se quiser, selecione a original neste dispositivo.</p><input id="avatarFile" type="file" accept="image/*" style="max-width:100%"><button id="resetAvatar">Restaurar rosto padrão</button></details></div></section>
 <section class="card atlas-panel" id="atlasDaily"><div class="atlas-head"><div><div class="atlas-eyebrow">Atlas • Painel 01</div><h2>Tarefas do dia</h2><div id="atlasDay" class="atlas-live">Aguardando consulta</div></div><div class="atlas-nav"><button id="atlasRefresh">Atualizar Supabase</button><button data-camera="dayboard">Ver telão 3D</button></div></div><div class="atlas-scroll"><table class="atlas-table"><thead><tr><th>Tarefa</th><th>Responsável</th><th>Prazo (Brasília)</th><th>Status</th></tr></thead><tbody id="atlasDailyRows"></tbody></table></div><p class="atlas-note" id="atlasSource">Entre na conta do Jarvis para carregar dados privados.</p></section><section class="card atlas-panel" id="atlasTeam"><div class="atlas-head"><div><div class="atlas-eyebrow">Atlas • Painel 02</div><h2>Funcionários — Delegação</h2><div class="atlas-live">Agenda do dia • Visão coordena</div></div><button data-camera="staffboard">Ver telão 3D</button></div><div class="atlas-people" id="atlasPeople"></div></section><section class="card atlas-panel" id="atlasResult"><div class="atlas-head"><div><div class="atlas-eyebrow">Atlas • Painel 03</div><h2>Dashboard — Resultado do dia</h2><div id="atlasResultDate" class="atlas-live"></div></div><button data-camera="resultboard">Ver telão 3D</button></div><div class="atlas-metrics"><div class="atlas-metric"><small>Concluídas</small><strong id="atlasDone">—</strong></div><div class="atlas-metric"><small>Faltam concluir</small><strong id="atlasPending">—</strong></div><div class="atlas-metric"><small>Remanejadas</small><strong id="atlasMoved">—</strong></div><div class="atlas-metric"><small>Conclusão</small><strong id="atlasPercent">—</strong></div></div><div class="atlas-progress" id="atlasProgress" role="progressbar" aria-label="Conclusão das tarefas do dia" aria-valuemin="0" aria-valuemax="100"><div id="atlasProgressFill"></div></div><p id="atlasResultMessage" aria-live="polite">Aguardando dados do Visão.</p><p class="atlas-note">A meta considera tarefas gerais do dia; detalhes por funcionário não são somados novamente. Remanejadas não entram no cálculo. A confirmar conta como não concluída. O status é o informado no relatório do Visão, não uma comprovação independente de publicações.</p></section><section class="card"><h2>Comando de voz</h2><p class="muted">Use o microfone ou as perguntas do telão. O Jarvis consulta a agenda do Visão no Supabase e seus registros locais. As falas são geradas sob demanda e reutilizadas.</p><h3>Voz Jarvis · Fish Audio</h3><p class="muted" translate="no" style="font-size:11px">Áudio v3 · MP3 / JSON / Base64</p><p class="muted">J.A.R.V.I.S. Português brasileiro · André Ataíde</p><div class="row" style="flex-wrap:wrap"><button id="replayJarvis">Ouvir resposta</button><button id="generateJarvis" class="primary">Gerar voz Jarvis</button><button id="stop">Parar voz</button></div><p id="voiceStatus" aria-live="polite" class="muted">A voz precisa de autorização. Entre na sua conta logo abaixo.</p><div id="jarvisLogin"><p class="muted"><strong>Ative a voz uma única vez nesta sessão.</strong> Entre com a conta do aplicativo (não é a senha do Fish Audio).</p><form id="jarvisLoginForm"><input id="jarvisEmail" type="email" autocomplete="username" placeholder="Seu e-mail" required style="width:100%;margin:5px 0"><input id="jarvisPassword" type="password" autocomplete="current-password" placeholder="Senha da conta do aplicativo" required style="width:100%;margin:5px 0"><button type="submit" class="primary">Entrar e ativar voz</button></form><div class="row" style="flex-wrap:wrap;margin-top:8px"><button id="createJarvisAccount" type="button">Criar conta</button><button id="recoverJarvis" type="button">Criar / recuperar senha</button></div><div id="jarvisVerifyBox" hidden style="margin:10px 0"><label for="jarvisVerifyCode">Código recebido por e-mail (se houver)</label><div class="row"><input id="jarvisVerifyCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Código"><button id="verifyJarvis" type="button">Confirmar código</button></div></div></div><form id="jarvisNewPasswordForm" hidden style="margin:10px 0"><strong>Definir nova senha</strong><p class="muted">Use pelo menos 8 caracteres, preferencialmente letras e números. Não compartilhe sua senha.</p><input id="jarvisNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Nova senha" required style="width:100%;margin:5px 0"><input id="jarvisConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Repita a nova senha" required style="width:100%;margin:5px 0"><button type="submit" class="primary">Salvar nova senha</button></form><button id="jarvisLogout" hidden>Sair da conta de voz</button><p id="jarvisAuthStatus" class="muted" aria-live="polite"></p><audio id="jarvisPlayer" controls preload="none" style="width:100%;margin:8px 0" hidden></audio><details id="voiceSetup" open><summary>Ativar voz e biblioteca</summary><p class="muted">A geração inédita pode consumir créditos. Áudios salvos são reutilizados sem nova geração. A chave Fish Audio fica somente no servidor.</p><p class="muted">Importar áudio Fish Audio correspondente à resposta atual:</p><input id="jarvisImport" type="file" accept="audio/*" style="width:100%"><button id="saveAudio">Salvar áudio da resposta</button><p class="muted" id="cacheCount">Biblioteca local</p><label><input type="checkbox" id="useFallback"> Permitir voz comum do navegador (opcional)</label><select id="voice"><option value="">Português do navegador</option></select></details></section>
 <section class="card"><h2>Trabalhos da equipe</h2><div class="stats"><div class="stat"><strong id="total">0</strong><span>Total</span></div><div class="stat"><strong id="done">0</strong><span>Executados</span></div><div class="stat"><strong id="pending">0</strong><span>Pendentes</span></div></div><div class="row"><input id="newTask" maxlength="180" placeholder="Nova tarefa ou oportunidade"><button id="addTask" class="primary">Adicionar</button></div><div class="task-editor"><label>Data <input type="date" id="taskDate"></label><label>Potencial de vendas <select id="taskPotential"><option value="">Não avaliado</option><option value="alto">Alto</option><option value="medio">Médio</option><option value="baixo">Baixo</option></select></label></div><label class="muted">Prioridade da nova tarefa <select id="taskPriority"><option value="">Não definida</option><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select></label><label class="muted">Responsável <select id="taskAssignee"><option value="">Sem responsável</option></select></label><div id="tasks"></div><p class="muted">Marque as tarefas conforme forem executadas. Os indicadores refletem seus registros, não atividades externas.</p></section>
@@ -307,7 +307,221 @@ tickAtlasClock();setInterval(tickAtlasClock,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickAtlasClock()});
 
 </script><script type="module">
-import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';const world=document.getElementById('world'), status=document.getElementById('sceneStatus');try{const scene=new THREE.Scene();scene.background=new THREE.Color(0xb7c7d3);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;world.append(renderer.domElement);const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(17,14,-22);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.maxDistance=48;controls.minDistance=1.3;controls.maxPolarAngle=Math.PI*.48;scene.add(new THREE.HemisphereLight(0xf0f6ff,0x9c8d79,2.3));const light=new THREE.DirectionalLight(0xffe8c6,3);light.position.set(-4,9,-5);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-15,right:15,top:12,bottom:-12,near:.5,far:45});light.shadow.bias=-.00035;light.shadow.normalBias=.025;scene.add(light);let fill=new THREE.DirectionalLight(0xd9eaff,1.1);fill.position.set(8,5,-4);scene.add(fill);const mats={wood:0x8a6244,black:0x242b34,gold:0xc7a777,marble:0xe3ddd3,glass:0xa7c7d7,rug:0x88949b,green:0x3c634d,white:0xf5f2ec};function mesh(w,h,d,x,y,z,c){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:mats[c]??c,roughness:.63}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}mesh(20,.15,12,2,-.075,0,'marble');mesh(16,3.5,.18,0,1.75,5.9,'wood');mesh(.18,3.5,12,-7.9,1.75,0,'wood');for(let x=-7.7;x<8;x+=.25)mesh(.045,3.45,.05,x,1.73,5.78,'gold');mesh(12,.02,7,0,.02,0,'rug');function screen(x,y,z,w,h){mesh(w+.12,h+.12,.10,x,y,z,'black');let tx=new THREE.CanvasTexture(document.getElementById('core'));let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));m.position.set(x,y,z-.061);m.rotation.y=Math.PI;scene.add(m);return tx}const textures=[screen(0,2.15,5.68,4.7,2.6)];
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{RoundedBoxGeometry}from'three/addons/geometries/RoundedBoxGeometry.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';const world=document.getElementById('world'), status=document.getElementById('sceneStatus');try{const scene=new THREE.Scene();scene.background=new THREE.Color(0xb7c7d3);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;world.append(renderer.domElement);const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(17,14,-22);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.maxDistance=48;controls.minDistance=1.3;controls.maxPolarAngle=Math.PI*.48;scene.add(new THREE.HemisphereLight(0xf0f6ff,0x9c8d79,2.3));const light=new THREE.DirectionalLight(0xffe8c6,3);light.position.set(-4,9,-5);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-15,right:15,top:12,bottom:-12,near:.5,far:45});light.shadow.bias=-.00035;light.shadow.normalBias=.025;scene.add(light);let fill=new THREE.DirectionalLight(0xd9eaff,1.1);fill.position.set(8,5,-4);scene.add(fill);const mats={wood:0x8a6244,black:0x242b34,gold:0xc7a777,marble:0xe3ddd3,glass:0xa7c7d7,rug:0x88949b,green:0x3c634d,white:0xf5f2ec};function mesh(w,h,d,x,y,z,c){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:mats[c]??c,roughness:.63}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}/* Sala Comercial 3D do Visão — mobiliário e arquitetura originais adaptados ao Atlas */
+const pmrem=new THREE.PMREMGenerator(renderer);const roomEnv=new RoomEnvironment();scene.environment=pmrem.fromScene(roomEnv,.04).texture;roomEnv.dispose();pmrem.dispose();
+const visaoRoom=(function(){
+/* ---------- helpers ---------- */
+function mat(color, rough, metal){
+  return new THREE.MeshStandardMaterial({ color:color, roughness:(rough==null?0.7:rough), metalness:(metal==null?0:metal) });
+}
+function box(w,h,d,color,rough,metal){
+  var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat(color,rough,metal));
+  m.castShadow = true; m.receiveShadow = true; return m;
+}
+function rbox(w,h,d,r,color,rough,metal){
+  var m = new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r), mat(color,rough,metal));
+  m.castShadow = true; m.receiveShadow = true; return m;
+}
+function cyl(rt,rb,h,color,rough,metal,seg){
+  var m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20), mat(color,rough,metal));
+  m.castShadow = true; m.receiveShadow = true; return m;
+}
+function sph(r,color,rough){
+  var m = new THREE.Mesh(new THREE.SphereGeometry(r,24,18), mat(color,rough==null?0.6:rough,0));
+  m.castShadow = true; return m;
+}
+function canvasTex(w,h,draw){
+  var c = document.createElement('canvas'); c.width=w; c.height=h;
+  draw(c.getContext('2d'), w, h);
+  var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+var lampLights = [];
+function addLampLight(x,y,z,color,intensity){
+  var p = new THREE.PointLight(color, intensity, 9, 1.6); p.position.set(x,y,z); scene.add(p); lampLights.push(p); return p;
+}
+var ROOM = { w:16, d:12, h:4.4 };
+var floorTex = canvasTex(512,512,function(g){
+  g.fillStyle='#8a6844'; g.fillRect(0,0,512,512);
+  for(var y=0;y<8;y++){ for(var x=0;x<2;x++){
+    g.fillStyle = (x+y)%2 ? '#93744e' : '#82633f'; g.fillRect(x*256+((y%2)*40-40), y*64, 256, 62);
+    g.fillStyle='rgba(60,40,20,.35)'; g.fillRect(0,y*64,512,2);
+  }}
+  g.strokeStyle='rgba(70,48,24,.25)';
+  for(var i=0;i<60;i++){ g.beginPath(); var yy=Math.random()*512; g.moveTo(0,yy); g.bezierCurveTo(170,yy+4,340,yy-4,512,yy); g.stroke(); }
+});
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(3,2.2);
+var floor = new THREE.Mesh(new THREE.PlaneGeometry(20, ROOM.d),
+  new THREE.MeshStandardMaterial({ map:floorTex, roughness:0.55, metalness:0.05 }));
+floor.position.x=2; floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+
+var ceil = box(ROOM.w, 0.15, ROOM.d, 0xe9edf2, 0.9); ceil.position.y = ROOM.h + 0.08; ceil.castShadow=false; scene.add(ceil); ceil.visible=false;
+
+var wallMat = mat(0xdfe3e8, 0.95);
+function wall(w,h,x,y,z,ry){
+  var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,0.18), wallMat);
+  m.position.set(x,y,z); m.rotation.y = ry||0; m.receiveShadow = true; scene.add(m); return m;
+}
+var frontWalls=[]; frontWalls.push(wall(16,.85,0,.425,-6,0),wall(16,.57,0,4.115,-6,0)); for(var px=-8;px<=8;px+=3.2)frontWalls.push(wall(.22,3.05,px,2.35,-6,0));
+var leftWall=wall(ROOM.d,ROOM.h,-8,ROOM.h/2,0,Math.PI/2);
+var rightWall=null;
+var rearWall=wall(16,ROOM.h,0,ROOM.h/2,6,0);
+
+var glassMat = new THREE.MeshStandardMaterial({ color:0xbcd8ea, roughness:0.08, metalness:0.1, transparent:true, opacity:0.35, depthWrite:false });
+var glass = new THREE.Mesh(new THREE.PlaneGeometry(5.2, ROOM.h-1.0), glassMat);
+glass.position.set(0,(ROOM.h-1.0)/2, ROOM.d/2); glass.rotation.y = Math.PI; glass.renderOrder = 3; glass.visible=false; scene.add(glass);
+for(var gx=-2.6; gx<=2.6; gx+=1.3){
+  var mull = box(0.07, ROOM.h-1.0, 0.07, 0x39434f, 0.4, 0.7); mull.position.set(gx,(ROOM.h-1.0)/2, ROOM.d/2); mull.visible=false; scene.add(mull);
+}
+var cityTex = canvasTex(1024,512,function(g,w,h){
+  var grad = g.createLinearGradient(0,0,0,h); grad.addColorStop(0,'#a8c8e4'); grad.addColorStop(0.6,'#cfdde8'); grad.addColorStop(1,'#e8e2d2');
+  g.fillStyle=grad; g.fillRect(0,0,w,h);
+  var cols=['#7d8ea3','#93a5ba','#6d8098','#a7b4c2','#8698ad'];
+  for(var i=0;i<46;i++){
+    var bw=30+Math.random()*70, bh=120+Math.random()*260, bx=Math.random()*(w-bw), by=h-bh;
+    g.fillStyle=cols[i%cols.length]; g.fillRect(bx,by,bw,bh);
+    g.fillStyle='rgba(255,244,200,.75)';
+    for(var wy=by+10; wy<h-12; wy+=18) for(var wx=bx+6; wx<bx+bw-8; wx+=14) if(Math.random()>0.45) g.fillRect(wx,wy,7,9);
+  }
+  g.fillStyle='#5d6d7d'; g.fillRect(0,h-16,w,16);
+});
+var city = new THREE.Mesh(new THREE.PlaneGeometry(15.6, 4.1), new THREE.MeshBasicMaterial({ map:cityTex }));
+city.position.set(0, 2.1, -ROOM.d/2 - 0.6); scene.add(city); frontWalls.push(city);
+for(var wx2=-6.4; wx2<=6.4; wx2+=3.2){
+  var win = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 2.9),
+    new THREE.MeshStandardMaterial({ color:0xcfe4f2, roughness:0.06, metalness:0.1, transparent:true, opacity:0.3, depthWrite:false }));
+  win.position.set(wx2, 2.35, -ROOM.d/2 + 0.1); win.renderOrder = 2; scene.add(win); frontWalls.push(win);
+  var frame = box(3.0, 0.09, 0.06, 0x39434f, 0.4, 0.7); frame.position.set(wx2, 3.83, -ROOM.d/2+0.12); scene.add(frame); frontWalls.push(frame);
+  var frame2 = frame.clone(); frame2.position.y = 0.87; scene.add(frame2); frontWalls.push(frame2);
+}
+
+for(var lx=-4.5; lx<=4.5; lx+=4.5) for(var lz=-3; lz<=3; lz+=6){
+  var panel = box(2.2, 0.06, 0.9, 0xf5f7fa, 0.4);
+  panel.material = new THREE.MeshStandardMaterial({ color:0xf5f7fa, emissive:0xfff3d9, emissiveIntensity:0.85, roughness:0.4 });
+  panel.position.set(lx, ROOM.h-0.03, lz); panel.castShadow=false; scene.add(panel); panel.visible=false;
+}
+var woodDark = 0x5d4128, woodLight = 0xa97c50;
+
+var table = new THREE.Group();
+var top = rbox(4.6, 0.12, 2.1, 0.03, woodLight, 0.35); top.position.y = 0.76; table.add(top);
+[[-2.05,-0.85],[2.05,-0.85],[-2.05,0.85],[2.05,0.85]].forEach(function(p){
+  var leg = box(0.12,0.72,0.12, 0x39434f, 0.4, 0.7); leg.position.set(p[0],0.37,p[1]); table.add(leg);
+});
+table.position.set(3.7,0,-4.55); scene.add(table);
+
+function laptop(x,z,ry,color){
+  var g = new THREE.Group();
+  var base = box(0.36,0.02,0.25, color, 0.35, 0.6); base.position.y=0.01; g.add(base);
+  var scr = box(0.36,0.24,0.012, 0x222a33, 0.3, 0.4); scr.position.set(0,0.12,-0.12); scr.rotation.x=-0.28; g.add(scr);
+  var glow = new THREE.Mesh(new THREE.PlaneGeometry(0.32,0.2),
+    new THREE.MeshStandardMaterial({ color:0xbfd9ee, emissive:0x9fc6e8, emissiveIntensity:0.9 }));
+  glow.position.set(0,0.125,-0.113); glow.rotation.x=-0.28; g.add(glow);
+  g.position.set(x+3.3,0.83,z-4.95); g.rotation.y=ry; scene.add(g); return g;
+}
+laptop(-0.7, 0.15, 0.15, 0xb9c1ca); laptop(1.6, 0.7, Math.PI-0.2, 0x39434f); laptop(0.5, 1.15, Math.PI+0.1, 0xb9c1ca);
+function mug(x,z,color){ var m = cyl(0.045,0.04,0.1,color,0.4); m.position.set(x+3.3,0.87,z-4.95); scene.add(m); }
+mug(-1.3,0.9,0xc4453c); mug(2.2,0.1,0x2e6f8e); mug(0.1,-0.35,0xe8a33d);
+var paper = box(0.3,0.006,0.42, 0xf4f1e8, 0.9); paper.position.set(4.35,0.83,-5.25); paper.rotation.y=0.4; scene.add(paper);
+var paper2 = paper.clone(); paper2.position.set(1.6,0.83,-4.4); paper2.rotation.y=-0.3; scene.add(paper2);
+
+function chair(color){
+  var g = new THREE.Group();
+  var seat = rbox(0.52,0.09,0.5,0.04,color,0.8); seat.position.y=0.47; g.add(seat);
+  var back = rbox(0.5,0.62,0.09,0.04,color,0.8); back.position.set(0,0.86,-0.24); back.rotation.x=-0.1; g.add(back);
+  var post = cyl(0.03,0.03,0.42, 0x39434f,0.35,0.8); post.position.y=0.22; g.add(post);
+  for(var i=0;i<5;i++){
+    var foot = box(0.3,0.03,0.06, 0x39434f,0.35,0.8);
+    var a = i/5*Math.PI*2; foot.position.set(Math.sin(a)*0.14,0.03,Math.cos(a)*0.14); foot.rotation.y=a; g.add(foot);
+    var wheel = sph(0.032, 0x22262b, 0.5); wheel.position.set(Math.sin(a)*0.27,0.03,Math.cos(a)*0.27); g.add(wheel);
+  }
+  [-1,1].forEach(function(s){
+    var arm = box(0.05,0.04,0.3, 0x2c333c,0.5); arm.position.set(s*0.29,0.68,0); g.add(arm);
+    var sup = box(0.04,0.16,0.04, 0x2c333c,0.5); sup.position.set(s*0.29,0.58,-0.08); g.add(sup);
+  });
+  return g;
+}
+[[-1.1,1.75,Math.PI],[0.5,1.8,Math.PI],[2.0,1.7,Math.PI],[-1.2,-1.0,0],[1.9,-1.05,0]].forEach(function(p,i){
+  var c = chair(i%2 ? 0x2e4a63 : 0x37424e); c.position.set(p[0]+3.3,0,p[1]-4.95); c.rotation.y=p[2]; scene.add(c);
+});
+var sofa = new THREE.Group();
+var sofaCol = 0x2e6f8e;
+var sBase = rbox(2.6,0.42,1.0,0.07,sofaCol,0.85); sBase.position.y=0.32; sofa.add(sBase);
+var sBack = rbox(2.6,0.62,0.24,0.07,sofaCol,0.85); sBack.position.set(0,0.78,-0.4); sofa.add(sBack);
+[-1.22,1.22].forEach(function(x){ var a = rbox(0.24,0.3,1.0,0.07,sofaCol,0.85); a.position.set(x,0.68,0); sofa.add(a); });
+[-0.65,0.65].forEach(function(x){ var cu = rbox(1.16,0.14,0.82,0.05, 0x357d9e,0.9); cu.position.set(x,0.56,0.03); sofa.add(cu); });
+var pil = rbox(0.42,0.42,0.13,0.05, 0xe8a33d, 0.9); pil.position.set(-0.95,0.82,-0.26); pil.rotation.z=0.25; sofa.add(pil);
+var pil2 = rbox(0.42,0.42,0.13,0.05, 0xc4453c, 0.9); pil2.position.set(0.95,0.82,-0.26); pil2.rotation.z=-0.2; sofa.add(pil2);
+sofa.position.set(-6.15,0,4.45); sofa.rotation.y = Math.PI + 0.5; scene.add(sofa);
+
+var coffee = new THREE.Group();
+var ct = rbox(1.1,0.06,0.55,0.02, woodLight, 0.35); ct.position.y=0.4; coffee.add(ct);
+[[-0.48,-0.2],[0.48,-0.2],[-0.48,0.2],[0.48,0.2]].forEach(function(p){ var l=box(0.05,0.4,0.05,0x39434f,0.4,0.7); l.position.set(p[0],0.2,p[1]); coffee.add(l); });
+var book = box(0.3,0.04,0.22, 0xc4453c, 0.7); book.position.set(-0.2,0.45,0); book.rotation.y=0.3; coffee.add(book);
+var book2 = box(0.26,0.03,0.2, 0x2e6f8e, 0.7); book2.position.set(0.25,0.445,0.05); book2.rotation.y=-0.2; coffee.add(book2);
+coffee.position.set(-6.15,0,3.15); coffee.rotation.y=0.5; scene.add(coffee);
+
+var rec = new THREE.Group();
+var recBody = rbox(2.4,1.05,0.7,0.03, 0xf0ede6, 0.6); recBody.position.y=0.53; rec.add(recBody);
+var recTop = rbox(2.55,0.07,0.82,0.02, woodDark, 0.35); recTop.position.y=1.09; rec.add(recTop);
+var recStripe = box(2.4,0.16,0.02, 0xe8a33d, 0.5); recStripe.position.set(0,0.78,0.36); rec.add(recStripe);
+var recMon = box(0.5,0.32,0.03, 0x1d242c, 0.3, 0.4); recMon.position.set(0.5,1.3,0); rec.add(recMon);
+rec.position.set(6.1,0,4.65); rec.rotation.y = Math.PI - 0.35; scene.add(rec);
+function painting(x,y,z,ry,c1,c2){
+  var g = new THREE.Group();
+  var f = rbox(1.15,0.9,0.05,0.01, 0x3a2c1c, 0.4); g.add(f);
+  var tex = canvasTex(256,192,function(g2){
+    var gr=g2.createLinearGradient(0,0,0,192); gr.addColorStop(0,c1); gr.addColorStop(1,c2); g2.fillStyle=gr; g2.fillRect(0,0,256,192);
+    g2.fillStyle='rgba(255,255,255,.55)'; g2.beginPath(); g2.arc(185,52,26,0,7); g2.fill();
+    g2.fillStyle='rgba(20,30,45,.5)'; g2.beginPath(); g2.moveTo(0,192); g2.lineTo(80,96); g2.lineTo(150,192); g2.fill();
+    g2.beginPath(); g2.moveTo(90,192); g2.lineTo(180,80); g2.lineTo(256,192); g2.fill();
+  });
+  var p = new THREE.Mesh(new THREE.PlaneGeometry(1.02,0.78), new THREE.MeshStandardMaterial({ map:tex, roughness:0.6 }));
+  p.position.z = 0.03; g.add(p);
+  g.position.set(x,y,z); g.rotation.y = ry; scene.add(g);
+}
+
+
+painting(-ROOM.w/2 + 0.22, 2.9, 4.2, Math.PI/2, '#b7d9a8', '#4a7a52');
+
+function plant(x,z,s){
+  var g = new THREE.Group();
+  var pot = cyl(0.2,0.15,0.34, 0xb5674c, 0.8); pot.position.y=0.17; g.add(pot);
+  var soil = cyl(0.18,0.18,0.03, 0x3d2b1c, 1); soil.position.y=0.34; g.add(soil);
+  var trunk = cyl(0.025,0.035,0.5, 0x5d4128, 0.9); trunk.position.y=0.55; g.add(trunk);
+  var leafMat = mat(0x3f7d44, 0.8);
+  for(var i=0;i<9;i++){
+    var leaf = new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8), leafMat);
+    var a = i/9*Math.PI*2, r = 0.13 + (i%3)*0.07;
+    leaf.position.set(Math.cos(a)*r, 0.85 + (i%3)*0.14, Math.sin(a)*r);
+    leaf.scale.set(1,1.5,0.45); leaf.rotation.set(Math.random()*0.7, a, 0.4); leaf.castShadow=true; g.add(leaf);
+  }
+  var topLeaf = new THREE.Mesh(new THREE.SphereGeometry(0.2,10,8), leafMat);
+  topLeaf.position.y=1.12; topLeaf.scale.set(1,1.25,1); topLeaf.castShadow=true; g.add(topLeaf);
+  g.position.set(x,0,z); g.scale.setScalar(s||1); scene.add(g); return g;
+}
+plant(-7.2,5.1,1.25);plant(7.3,5.15,1.15);plant(-7.3,-5.1,1.1);
+
+function floorLamp(x,z){
+  var g = new THREE.Group();
+  var baseL = cyl(0.16,0.18,0.03, 0x39434f, 0.4, 0.7); baseL.position.y=0.02; g.add(baseL);
+  var pole = cyl(0.02,0.02,1.55, 0x39434f, 0.35, 0.8); pole.position.y=0.8; g.add(pole);
+  var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.23,0.3,20,1,true),
+    new THREE.MeshStandardMaterial({ color:0xf3e3c2, roughness:0.8, emissive:0xffca7a, emissiveIntensity:0.55, side:THREE.DoubleSide }));
+  shade.position.y=1.62; shade.castShadow=true; g.add(shade);
+  g.position.set(x,0,z); scene.add(g);
+  addLampLight(x, 1.55, z, 0xffd9a0, 0.85);
+}
+floorLamp(-7.45,3.1);floorLamp(7.1,4.7);
+
+var cooler = new THREE.Group();
+var cb = rbox(0.36,0.95,0.36,0.03, 0xe8ebee, 0.5); cb.position.y=0.48; cooler.add(cb);
+var bottle = cyl(0.13,0.13,0.42, 0x7fb6d9, 0.15); bottle.material.transparent=true; bottle.material.opacity=0.75; bottle.position.y=1.18; cooler.add(bottle);
+cooler.position.set(11.4,0,-2.85); scene.add(cooler);
+var cabinet = rbox(1.6,0.9,0.45,0.02, 0x6d5136, 0.5); cabinet.position.set(-6.9,0.45,-5.55); scene.add(cabinet);
+
+return {frontWalls,leftWall,rearWall,table,rec};})();
+function updateRoomCutaway(){const outside=camera.position.z < -6.2;for(const o of visaoRoom.frontWalls)o.visible=!outside;visaoRoom.leftWall.visible=camera.position.x>-8.2;visaoRoom.rearWall.visible=camera.position.z<6.2;}
+function screen(x,y,z,w,h){mesh(w+.12,h+.12,.10,x,y,z,'black');let tx=new THREE.CanvasTexture(document.getElementById('core'));let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));m.position.set(x,y,z-.061);m.rotation.y=Math.PI;scene.add(m);return tx}const textures=[screen(0,2.15,5.68,4.7,2.6)];
 const atlasBoards=[];
 function atlasBoard(kind,x,y,z,w,h,rotation){
  let frame=new THREE.Mesh(new THREE.BoxGeometry(w+.12,h+.12,.09),new THREE.MeshStandardMaterial({color:0x171c25,roughness:.6}));frame.position.set(x,y,z);frame.rotation.y=rotation;scene.add(frame);
@@ -349,7 +563,7 @@ function atlasDrawBoards(now){
 let atlasDrawAt=0;
 
 const loader=new GLTFLoader(),crew=[],laptopPanels=[];
-const specs=[['Visão','Coordenação','overcoat-man.glb',-4,-1,0x334764],['Augusto','Pinterest','retired-man.glb',0,-1,0x4e535d],['Helena','Facebook','grandmother.glb',4,-1,0x314b67],['Alberto','Instagram','grandfather.glb',-4,2.5,0x3b5063],['Lúcia','TikTok','older-woman.glb',4,2.5,0x4b354d],['Sofia','Comercial','grandmother.glb',0,2.5,0x516364],['Jarvis','Engenharia','overcoat-man.glb',0,-4.2,0x222a40]];
+const specs=[['Visão','Coordenação','overcoat-man.glb',-4,-1,0x334764],['Augusto','Pinterest','retired-man.glb',0,-1,0x4e535d],['Helena','Facebook','grandmother.glb',4,-1,0x314b67],['Alberto','Instagram','grandfather.glb',-4,2.5,0x3b5063],['Lúcia','TikTok','older-woman.glb',4,2.5,0x4b354d],['Sofia','Comercial','grandmother.glb',0,2.5,0x516364],['Jarvis','Engenharia','overcoat-man.glb',-3.6,-4.2,0x222a40]];
 const base='https://models.vinish.dev/',mirror='https://vinish-models.pages.dev/';
 function part(parent,geo,col,x,y,z,metal=0,rough=.65){let o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:rough,metalness:metal}));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function box(parent,w,h,d,c,x,y,z,m=0){return part(parent,new THREE.BoxGeometry(w,h,d),c,x,y,z,m)}
@@ -372,6 +586,7 @@ const modelStats={people:0,laptops:0,fail:0};
 function refreshModels(){status.textContent='ATLAS · 7 postos ativos · '+modelStats.people+'/7 GLB · '+modelStats.laptops+'/7 notebooks GLB'+(modelStats.fail?' · alternativa local ativa':'')+' · Vinish.dev';}
 const modelBuffers=new Map();
 async function loadModel(path){if(!modelBuffers.has(path))modelBuffers.set(path,(async()=>{for(const url of ['./assets/'+path,base+path,mirror+path]){try{let res=await fetch(url,{cache:'force-cache',signal:AbortSignal.timeout?AbortSignal.timeout(13000):undefined});if(!res.ok)continue;let b=await res.arrayBuffer();if(b.byteLength<20||new DataView(b).getUint32(0,true)!==0x46546c67)continue;return b}catch{}}throw Error('GLB indisponível')})());return loader.parseAsync((await modelBuffers.get(path)).slice(0),'')}
+loadModel('decor/medallion-rug.glb').then(g=>{g.scene.position.set(3.7,.014,-4.55);g.scene.scale.setScalar(2.1);g.scene.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(g.scene)}).catch(()=>{});loadModel('decor/ficus-bonsai.glb').then(g=>{g.scene.position.set(-6.9,.9,-5.55);scene.add(g.scene);const b=g.scene.clone(true);b.position.set(6.5,1.13,4.45);b.scale.setScalar(.8);scene.add(b)}).catch(()=>{});
 function createPerson(q){let root=new THREE.Group();let hips=new THREE.Group();root.add(hips);hips.position.y=.91;let female=/woman|grandmother/.test(q.file),skin=[0xd1a27e,0xb87e59,0xe5b59a,0xbc8866,0xd7a281,0xa66d51,0xd4a98b][q.i];let suit=q.color;ell(hips,0,.04,0,.175,.13,.115,suit);let torso=new THREE.Group();torso.position.y=.12;hips.add(torso);ell(torso,0,.21,0,.225,.265,.13,suit);box(torso,.115,.27,.018,0xf2eee6,0,.23,.125);if(!female){let tie=box(torso,.039,.23,.018,0x94744b,0,.22,.144);tie.rotation.z=.03}else box(torso,.15,.11,.025,0xe9e6e0,0,.32,.129);
 let head=new THREE.Group();head.position.set(0,.50,0);torso.add(head);cylinder(head,0,-.035,0,.055,.055,.11,skin);ell(head,0,.13,0,.105,.142,.095,skin);ell(head,0,.235,-.016,.108,.066,.103,0x322b27);if(female)ell(head,0,.11,-.077,.116,.16,.06,0x302823);for(let side of [-1,1]){ell(head,side*.044,.146,.087,.012,.009,.004,0x35333a);ell(head,side*.103,.12,0,.015,.032,.026,skin)}ell(head,0,.115,.096,.016,.028,.017,skin);ell(head,0,.070,.088,.034,.006,.007,0x91594f);
 const arms=[],legs=[];
@@ -388,8 +603,8 @@ mesh(3.9,.055,5.8,9.95,.028,-2.92,0xb3c2ca);mesh(.14,2.7,11.8,11.92,1.35,0,0xd7d
 mesh(1.5,.07,.75,10.08,.76,-2.05,'wood');for(let x of [9.45,10.7])mesh(.07,.72,.07,x,.36,-2.05,'black');chair(9.7,-1.05);chair(10.6,-1.05);
 sign('COPA',9.9,2.25,-4.8);
 mesh(3.8,.06,4.0,9.95,.03,3.75,0xd3d5d6);mesh(3.86,2.65,.12,10,1.325,5.78,0xc8d1d3);mesh(.12,2.65,3.9,8.08,1.325,3.85,0xb8c5c8);mesh(2.45,2.65,.12,10.72,1.325,1.84,0xc7d2d4);const wcDoor=new THREE.Group();wcDoor.position.set(8.42,0,1.84);scene.add(wcDoor);box(wcDoor,.82,2.15,.09,0x8b715a,.41,1.075,0);box(wcDoor,.055,.05,.055,0xc7a777,.69,1.07,-.06);sign('BANHEIRO',9.7,2.5,1.64);mesh(.75,.87,.48,11.15,.435,4.85,0xf0eeea);ell(scene,10.0,.36,4.85,.24,.27,.34,0xf1f0e9);mesh(.37,.47,.19,10.0,.75,5.12,0xf1f0e9);mesh(.54,.045,.38,11.15,.89,4.85,0xf3f3ef);
-mesh(2.8,.10,1.10,5.8,.76,-4.55,'wood');for(let xx of [4.8,5.8,6.8])chair(xx,-5.3);sign('REUNIÃO',5.8,1.95,-4.7);
-for(let [x,z] of [[-6.8,-4.9],[-6.8,4.85],[6.85,4.85],[11.3,.2]]){cylinder(scene,x,.22,z,.22,.17,.44,0x4c5657);for(let j=0;j<8;j++){let a=j*2.4;let leaf=ell(scene,x+Math.sin(a)*.18,.54+j*.065,z+Math.cos(a)*.18,.12,.25,.075,0x436c4d);leaf.rotation.z=Math.sin(a)*.7}}
+sign('REUNIÃO',3.7,1.95,-4.7);
+for(let [x,z] of [[11.3,.2]]){cylinder(scene,x,.22,z,.22,.17,.44,0x4c5657);for(let j=0;j<8;j++){let a=j*2.4;let leaf=ell(scene,x+Math.sin(a)*.18,.54+j*.065,z+Math.cos(a)*.18,.12,.25,.075,0x436c4d);leaf.rotation.z=Math.sin(a)*.7}}
 for(let x=-6;x<8;x+=2){mesh(.014,.006,11.7,x,.005,0,0xb9b4a9)}
 // Workstations are always visible, with actual asset replacement when a GLB is reachable.
 for(const [i,[name,area,file,x,z,color]] of specs.entries()){let q={i,name,area,file,x,z,color,homeZ:z-.88,model:null,last:null};q.fallback=createPerson(q);q.fallback.root.position.set(x,0,q.homeZ);q.tag=labelSprite(name,area);q.tag.position.set(x,1.48,q.homeZ);crew.push(q);desk(q);loadCrew(q)}
@@ -400,5 +615,5 @@ function animateCrew(q,t,dt){let cycle=Math.floor(t/300),phase=t%300,start=20+q.
 function renderLaptopPanels(){const data=window.atlasBoardData||{},m=data.model;for(let p of laptopPanels){let {q,canvas,texture}=p,c=canvas.getContext('2d');c.fillStyle='#edf1f5';c.fillRect(0,0,1024,640);c.fillStyle='#172b45';c.fillRect(0,0,1024,96);c.fillStyle='#ffffff';c.font='bold 46px system-ui';c.fillText(q.area,30,62);c.fillStyle='#31445b';c.font='30px system-ui';c.fillText(q.name+'  •  '+(data.date||'ATLAS'),30,148);let g=m?.groups.find(g=>g.name===q.name),tasks=g?.tasks||[];c.font='bold 34px system-ui';c.fillText('Tarefas delegadas',30,206);if(!tasks.length){c.font='32px system-ui';c.fillText(m?'Nenhuma tarefa registrada':'Aguardando agenda privada',30,280)}else tasks.slice(0,4).forEach((t,i)=>{let y=260+i*82;c.fillStyle='#dce4ed';c.fillRect(25,y-20,974,72);c.fillStyle='#172b45';c.font='bold 29px system-ui';let v=String(t.titulo);while(v.length>1&&c.measureText(v).width>926)v=v.slice(0,-1);c.fillText(v+(v!==t.titulo?'…':''),42,y+10);c.fillStyle='#53677d';c.font='24px system-ui';c.fillText((atlasStatusNames[t.status]||t.status)+' · '+atlasDeadline(t.prazo),42,y+40)});if(tasks.length>4){c.fillStyle='#53677d';c.font='24px system-ui';c.fillText('+'+(tasks.length-4)+' tarefas no telão',30,610)}texture.needsUpdate=true;if(p.extra)p.extra.needsUpdate=true}}
 const quality=document.getElementById('atlasQuality');function applyQuality(){let q=quality.value,ratio=q==='eco'?1:q==='ultra'?Math.min(3,Math.max(2,devicePixelRatio)):Math.min(2,Math.max(1.35,devicePixelRatio));renderer.setPixelRatio(ratio);renderer.shadowMap.enabled=q!=='eco';let sz=q==='ultra'?4096:2048;if(light.shadow.mapSize.x!==sz){light.shadow.map?.dispose();light.shadow.map=null;light.shadow.mapSize.set(sz,sz)}renderer.setSize(world.clientWidth||1,world.clientHeight||1,false)}quality.onchange=applyQuality;applyQuality();
 refreshModels();
-const views={office:[[17,14,-22],[2,1,0]],coffee:[[7.2,3,-.6],[9.8,.9,-3.6]],restroom:[[6.4,3,-1],[9.3,1.3,2.0]],vision:[[-2,2.7,-4.8],[-4,1,-1.5]],jarvis:[[0,2.7,-.7],[0,2.1,5.7]],meeting:[[6,3,-7],[6,1,-4]],dayboard:[[-3.95,2.1,1.5],[-3.95,2.05,5.64]],staffboard:[[3.95,2.1,1.5],[3.95,2.05,5.64]],resultboard:[[-3.0,2.15,1.25],[-7.73,2.05,1.25]]};document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{let [p,t]=views[b.dataset.camera];camera.position.set(...p);controls.target.set(...t);controls.update();if(!b.closest('.office'))world.scrollIntoView({block:'center',behavior:'smooth'})});const deskSelect=document.getElementById('atlasDeskCamera');for(let q of crew)deskSelect.add(new Option(q.name,q.name));deskSelect.onchange=()=>{let q=crew.find(x=>x.name===deskSelect.value);if(!q)return;camera.position.set(q.x+.9,1.8,q.z-2.6);controls.target.set(q.x,1.0,q.z);controls.update()};let previous=performance.now(),t=0;function loop(now){let dt=Math.min(.05,(now-previous)/1000);previous=now;t+=dt;if(world.clientWidth&&world.clientHeight){let w=world.clientWidth,h=world.clientHeight;if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}for(let q of crew)animateCrew(q,t,dt);wcDoor.rotation.y+=((crew.some(q=>q.nearWC)?-Math.PI*.48:0)-wcDoor.rotation.y)*Math.min(1,dt*6);for(let tex of textures)tex.needsUpdate=true;if(now-atlasDrawAt>1000){atlasDrawAt=now;atlasDrawBoards(now);renderLaptopPanels()}controls.update();renderer.render(scene,camera)}requestAnimationFrame(loop)}refreshModels();requestAnimationFrame(loop)}catch(e){status.textContent='3D indisponível neste navegador. A central Jarvis continua funcionando.'}
+const views={office:[[17,14,-22],[2,1,0]],coffee:[[7.2,3,-.6],[9.8,.9,-3.6]],restroom:[[6.4,3,-1],[9.3,1.3,2.0]],vision:[[-2,2.7,-4.8],[-4,1,-1.5]],jarvis:[[0,2.7,-.7],[0,2.1,5.7]],meeting:[[4.5,2.9,-1.9],[3.7,.9,-4.55]],dayboard:[[-3.95,2.1,1.5],[-3.95,2.05,5.64]],staffboard:[[3.95,2.1,1.5],[3.95,2.05,5.64]],resultboard:[[-3.0,2.15,1.25],[-7.73,2.05,1.25]]};document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{let [p,t]=views[b.dataset.camera];camera.position.set(...p);controls.target.set(...t);controls.update();if(!b.closest('.office'))world.scrollIntoView({block:'center',behavior:'smooth'})});const deskSelect=document.getElementById('atlasDeskCamera');for(let q of crew)deskSelect.add(new Option(q.name,q.name));deskSelect.onchange=()=>{let q=crew.find(x=>x.name===deskSelect.value);if(!q)return;camera.position.set(q.x+.9,1.8,q.z-2.6);controls.target.set(q.x,1.0,q.z);controls.update()};let previous=performance.now(),t=0;function loop(now){let dt=Math.min(.05,(now-previous)/1000);previous=now;t+=dt;if(world.clientWidth&&world.clientHeight){let w=world.clientWidth,h=world.clientHeight;if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}for(let q of crew)animateCrew(q,t,dt);wcDoor.rotation.y+=((crew.some(q=>q.nearWC)?-Math.PI*.48:0)-wcDoor.rotation.y)*Math.min(1,dt*6);for(let tex of textures)tex.needsUpdate=true;if(now-atlasDrawAt>1000){atlasDrawAt=now;atlasDrawBoards(now);renderLaptopPanels()}updateRoomCutaway();controls.update();renderer.render(scene,camera)}requestAnimationFrame(loop)}refreshModels();requestAnimationFrame(loop)}catch(e){status.textContent='3D indisponível neste navegador. A central Jarvis continua funcionando.'}
 </script></body></html>
