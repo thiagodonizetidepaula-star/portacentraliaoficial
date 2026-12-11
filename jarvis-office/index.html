@@ -86,7 +86,7 @@ function renderApprovedPlans(){let box=$('approvedPlanOverview');if(!box)return;
 
 function prioritize(list){if(!list.length)return 'Thiago, nenhuma tarefa pendente nesse período.';let rank={alta:3,media:2,baixa:1},rated=list.filter(t=>rank[t.priority]);if(!rated.length)return 'Thiago, há '+list.length+' tarefas pendentes, mas nenhuma prioridade foi definida. Classifique as tarefas no painel.';let top=Math.max(...rated.map(t=>rank[t.priority])),best=rated.filter(t=>rank[t.priority]===top);return 'Thiago, prioridade '+({3:'alta',2:'média',1:'baixa'}[top])+': '+briefList(best)}
 function sales(highOnly=false){let rank={alto:3,medio:2,baixo:1},rated=data.tasks.filter(t=>!t.done&&rank[t.potential]);if(!rated.length)return 'Thiago, não há oportunidades pendentes com potencial de vendas avaliado.';let top=highOnly?3:Math.max(...rated.map(t=>rank[t.potential])),best=rated.filter(t=>rank[t.potential]===top);return best.length?'Thiago, potencial '+({3:'alto',2:'médio',1:'baixo'}[top])+': '+briefList(best)+' Classificação informada no cadastro; não é uma previsão de venda.':'Thiago, nenhuma oportunidade de alto potencial foi registrada.'}
-function answerFor(id){if(id.startsWith('agenda:')){let [,period,person]=id.split(':');return agendaReply(period,person).text}if(id.startsWith('role:')){let p=staff.find(x=>x.name===id.slice(5));return p?p.name+' · '+p.role+'.':null}if(id.startsWith('person:'))return staffAnswer(norm('tarefas de '+id.slice(7)+' hoje'));if(id==='staffToday'||id==='staffTomorrow'||id==='staffWeek')return staffAnswer(norm('produtividade da equipe '+({staffToday:'hoje',staffTomorrow:'amanhã',staffWeek:'semana'}[id])));let all=data.tasks,p=all.filter(t=>!t.done),d=all.filter(t=>t.done),today=dayKey(),tomorrow=dayKey(1),w=rangeOf('week');switch(id){
+function answerFor(id){if(id.startsWith('agenda:')){let [,period,person]=id.split(':');return agendaReply(period,person).text}if(id.startsWith('role:')){let p=staff.find(x=>x.name===id.slice(5));return p?p.name+' · '+p.role+'.':null}if(id.startsWith('person:'))return agendaReply('today',id.slice(7)).text;if(id==='staffToday'||id==='staffTomorrow'||id==='staffWeek')return agendaReply(({staffToday:'today',staffTomorrow:'tomorrow',staffWeek:'week'}[id])).text;let all=data.tasks,p=all.filter(t=>!t.done),d=all.filter(t=>t.done),today=dayKey(),tomorrow=dayKey(1),w=rangeOf('week');switch(id){
 case'name':return 'Meu nome é Jarvis. Sou o assistente virtual do escritório digital da Portal Central IA. Estou à disposição, Thiago.';
 case'capabilities':return 'Posso consultar tarefas, agenda, prioridades, metas, produção e oportunidades de vendas registradas, comparar semanas e reutilizar respostas que você me ensina.';
 case'team':return 'Thiago é o diretor geral. Visão coordena vendas e delega tarefas; Jarvis cuida da engenharia e é o porta-voz. Augusto cuida do Pinterest, Helena do Facebook, Alberto do Instagram, Lúcia do TikTok e Sofia do comercial. As atribuições são registradas pelo Visão; os personagens são representações do escritório, não agentes independentes.';
@@ -192,10 +192,10 @@ function agendaIntent(k){
  let names=staff.filter(p=>new RegExp('(^| )'+norm(p.name)+'( |$)').test(k));
  let area=staff.find(p=>new RegExp('(^| )'+norm(p.channel)+'( |$)').test(k));
  let person=names.length===1?names[0].name:(!names.length&&area?area.name:'');
- let all=/cada (um|funcionario|colaborador|pessoa|area)|toda a equipe|todos|quem esta trabalhando|tarefas da equipe|por funcionario|por responsavel|tarefas delegadas|delegacao|responsaveis/.test(k);
+ let all=/cada (um|funcionario|colaborador|pessoa|area)|toda a equipe|todos|quem esta trabalhando|tarefas da equipe|produtividade da equipe|relatorio da equipe|por funcionario|por responsavel|tarefas delegadas|delegacao|responsaveis/.test(k);
  if(all)person='';
  if(person)lastAgendaPerson=person;
- if(!person&&!all&&/\b(dele|dela)\b/.test(k))person=lastAgendaPerson||'';
+ if(!person&&!all&&/\b(dele|dela|ele|ela)\b/.test(k))person=lastAgendaPerson||'';
  let role=/funcao|qual.*area|responsavel por|quem (cuida|publica|e responsavel)|quem.*area/.test(k);
  let work=/tarefa|trabalh|agenda|atividad|pendenc|pendente|conclu|fez|finaliz|fazer|vai fazer|produtividade|delegad/.test(k);
  if(role&&(person||all||/quem/.test(k)))return {period:'roles',person};
