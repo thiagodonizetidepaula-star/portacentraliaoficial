@@ -510,7 +510,7 @@ function ttConnect(user){user=String(user||'').trim().replace(/^@/,'');if(ttES){
  ttES.onerror=()=>{b.textContent='TikTok: reconectando…'};
  ttPing=setInterval(()=>{fetch(TT_SERVER+'/health').catch(()=>{})},4*60*1000);}
 document.getElementById('ttBtn').onclick=()=>{if(ttES&&document.getElementById('ttBtn').textContent!=='TikTok: conectar'&&!document.getElementById('ttUser').value.trim()){ttConnect('');return}ttConnect(document.getElementById('ttUser').value)};
-try{const u=localStorage.getItem('pcia-tiktok');if(u){document.getElementById('ttUser').value='@'+u;ttConnect(u)}const v=localStorage.getItem('pcia-tiktok-voz');if(v)document.getElementById('ttVoice').value=v}catch(e){}
+try{const u=localStorage.getItem('pcia-tiktok')||'portalcentralia';if(u){document.getElementById('ttUser').value='@'+u;ttConnect(u)}const v=localStorage.getItem('pcia-tiktok-voz');if(v)document.getElementById('ttVoice').value=v}catch(e){}
 document.getElementById('ttVoice').onchange=e=>{try{localStorage.setItem('pcia-tiktok-voz',e.target.value)}catch(x){}};
 window.jarvisTikTokTest=(type,name,gift,count)=>ttHandle(type,{id:name,name,gift:gift||'Rose',count:count||1});
 const gIn=document.getElementById('greetName');document.getElementById('greetBtn').onclick=()=>{if(jarvisGreet(gIn.value))gIn.value=''};gIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(jarvisGreet(gIn.value))gIn.value=''}});
