@@ -446,7 +446,7 @@ const iOSvol=(()=>{try{const a=new Audio();a.volume=.5;return a.volume===1}catch
 setInterval(()=>{let talking=false;try{talking=!!speaking}catch(e){}try{if(window.speechSynthesis&&speechSynthesis.speaking)talking=true}catch(e){}
  if(talking)duckHold=Date.now()+700;const duck=Date.now()<duckHold;
  if(iOSvol){radio.muted=duck;return}
- const target=+rVol.value*(duck?.15:1);radio.volume=Math.max(0,Math.min(1,radio.volume+(target-radio.volume)*(duck?.45:.18)));},100);
+ const now=performance.now(),dt=Math.min(1,(now-(window.__duckT||now))/1000);window.__duckT=now;const target=+rVol.value*(duck?.15:1),k=1-Math.exp(-dt*(duck?9:2.2));radio.volume=Math.max(0,Math.min(1,radio.volume+(target-radio.volume)*k));},100);
 /* ---------- modo live ---------- */
 const liveBtn=document.getElementById('liveBtn'),liveExit=document.getElementById('liveExit');let wake=null,lastTap=0;
 async function setLive(on){document.body.classList.toggle('live',on);send({live:on});
