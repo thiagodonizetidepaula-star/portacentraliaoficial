@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#0b111c;color:#e8f1ff;font:15px system-ui;padding:18px;max-width:520px}h1{font-size:20px;margin:0 0 4px}p{color:#9fb3cc;margin:0 0 14px}form,.row{display:flex;gap:8px;margin:10px 0}input{flex:1;padding:12px;border-radius:10px;border:1px solid #39c6ff66;background:#06101a;color:#fff;font:inherit}button{padding:12px 14px;border-radius:10px;border:1px solid #39c6ff;background:#0b5f8a;color:#fff;font:inherit;cursor:pointer}.row button{flex:1;background:#14243a}#log{margin-top:14px;color:#9fb3cc;font-size:14px;line-height:1.7}</style></head><body>
 <h1>Controle da live</h1><p>Deixe a live aberta em outra janela deste mesmo navegador. O que você enviar aqui acontece lá, sem aparecer na transmissão.</p>
 <form id="f" autocomplete="off"><input id="n" placeholder="Nome de quem entrou" maxlength="28" autofocus><button>👋 Saudar</button></form>
-<div class="row"><button data-v="janela">🌧 Janela</button><button data-v="minhamesa">Minha mesa</button><button data-v="jarvis">Telão</button></div>
+<div class="row"><button data-v="janela">🌧 Janela</button><button data-v="drone">🚁 Drone</button><button data-v="minhamesa">Minha mesa</button><button data-v="jarvis">Telão</button></div>
 <div class="row"><button id="ron">Chuva ligada</button><button id="roff">Chuva desligada</button></div>
 <div id="log"></div>
 <script>const bc=new BroadcastChannel('jarvis-live'),log=document.getElementById('log'),n=document.getElementById('n');

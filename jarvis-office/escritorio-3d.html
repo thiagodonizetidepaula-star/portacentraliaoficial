@@ -24,7 +24,7 @@ html.live aside,html.live #tip,html.live #note{display:none!important}html.embed
 <aside><header><strong>Portal Central IA • Escritório</strong><button id="fold" aria-label="Recolher painel">▾</button></header>
 <div role="status">Preparando o escritório…</div>
 <div id="info"><b id="infoName">Toque em qualquer objeto</b><span id="infoDesc">A equipe tem rotina própria: trabalha, vai ao banheiro, almoça, toma café e vê TV no sofá. Toque nas pessoas e nos objetos. Arraste para girar, pinça ou roda para zoom.</span></div>
-<div id="views" class="row" hidden><button data-view="minhamesa">Minha mesa</button><button data-view="janela">🌧 Janela</button><button data-view="overview">Visão geral</button><button data-view="estacoes">Estações</button><button data-view="diretoria">Diretoria</button><button data-view="reuniao">Reunião</button><button data-view="copa">Copa</button><button data-view="lounge">Lounge</button><button data-view="banheiro">Banheiro</button><button data-view="tv">TV</button></div>
+<div id="views" class="row" hidden><button data-view="minhamesa">Minha mesa</button><button data-view="janela">🌧 Janela</button><button data-view="drone">🚁 Drone</button><button data-view="overview">Visão geral</button><button data-view="estacoes">Estações</button><button data-view="diretoria">Diretoria</button><button data-view="reuniao">Reunião</button><button data-view="copa">Copa</button><button data-view="lounge">Lounge</button><button data-view="banheiro">Banheiro</button><button data-view="tv">TV</button></div>
 <div id="controls" class="row" hidden><button id="team">👥 Equipe</button><button id="lights">💡 Luzes</button><button id="night">☾ Noite</button><button id="pause">⏸ Pausar</button></div>
 </aside>
 <div id="note" hidden><form><label for="noteIn">Nova nota no quadro</label><input id="noteIn" maxlength="48" placeholder="Ex.: Reunião com cliente às 15h"><div><button type="submit">Adicionar</button><button type="button" id="noteClear">Limpar quadro</button><button type="button" id="noteCancel">Cancelar</button></div></form></div>
@@ -59980,8 +59980,20 @@ async function abrir(){
   const view={az:.38,el:.62,dist:17,target:new T.Vector3(0,1.2,0)};
   const goal={az:.38,el:.62,dist:17,target:new T.Vector3(0,1.2,0)};
   const FPP=new T.Vector3(0,1.24,2.72),DESK=new T.Vector3(0,1.24,2.72),WIN=new T.Vector3(-6.75,1.72,.72),fp={on:false,k:0,yaw:0,pitch:.07,zoom:1,gy:0,gp:.03,gz:1,base:0},_c1=new T.Vector3(),_c2=new T.Vector3();
+  /* câmera drone: voo contínuo por todos os ambientes */
+  const DP=[[0,2.3,4.6],[-1.2,2.5,.9],[-3.3,2.6,-1.6],[-5.0,2.4,-.6],[-5.6,2.3,.7],[-4.1,2.4,4.8],[-1.2,2.6,5.3],[2.4,2.6,4.7],[3.6,2.5,2.9],[4.4,3.2,.4],[2.1,3.2,-2.6],[1.7,2.5,-3.1],[-.6,2.0,-2.2],[1.4,2.4,1.4]];
+  const DT=[[0,2.2,-5.6],[0,1.2,-1.5],[-5.6,1.4,-3.9],[-7.6,2.3,-3.2],[-5.5,1.35,2.7],[-6.8,1.3,2.4],[0,1.2,1.9],[6.4,1.4,1.8],[6.5,1.3,.6],[5.4,1.2,-3.7],[7.6,2.2,-3.7],[0,2.4,-5.6],[0,2.4,-5.6],[0,1.4,-1.0]];
+  const dPath=new T.CatmullRomCurve3(DP.map(p=>new T.Vector3(...p)),true,'centripetal'),dLook=new T.CatmullRomCurve3(DT.map(p=>new T.Vector3(...p)),true,'centripetal');
+  const drone={on:false,u:0,speed:.75,len:dPath.getLength(),look:new T.Vector3(0,2.3,-5.6),k:0},_dp=new T.Vector3();
+  window.setDrone=on=>{drone.on=!!on;if(on){drone.k=0;fp.on=false;showInfo('🚁 Câmera drone','Voo contínuo por todo o escritório. Toque em outra câmera para sair.');}};
+  window.setDroneU=u=>{drone.u=u;drone.k=1;};
+  function droneStep(dt){drone.dt=dt;if(!drone.on)return;drone.u=(drone.u+dt*drone.speed/drone.len)%1;drone.k=Math.min(1,drone.k+dt*.5);}
   function updateCamera(){
     camera.aspect=innerWidth/innerHeight;
+    if(drone.on){const u=drone.u,t=dPath.getUtoTmapping(u);dPath.getPointAt(u,_dp);_dp.y+=Math.sin(u*Math.PI*14)*.05;dLook.getPoint(t,_c2);
+      const kk=1-Math.exp(-(drone.dt||.016)*2.5);if(drone.k<1){camera.position.lerp(_dp,kk);drone.look.lerp(_c2,kk);}else{camera.position.copy(_dp);drone.look.lerp(_c2,kk);}
+      camera.lookAt(drone.look);const need=2*Math.atan(Math.tan(.5)/Math.min(1,camera.aspect/1.2))*180/Math.PI;camera.fov=Math.min(88,Math.max(58,need));camera.clearViewOffset();camera.updateProjectionMatrix();
+      if(!renderer._size||renderer._size[0]!==innerWidth||renderer._size[1]!==innerHeight){renderer.setSize(innerWidth,innerHeight);renderer._size=[innerWidth,innerHeight];}return;}
     const eff=view.dist*Math.max(1,1.02/camera.aspect);
     camera.position.set(view.target.x+Math.sin(view.az)*Math.cos(view.el)*eff,view.target.y+Math.sin(view.el)*eff,view.target.z+Math.cos(view.az)*Math.cos(view.el)*eff);
     _c1.copy(view.target);
@@ -60755,14 +60767,15 @@ async function abrir(){
     equipe:{target:[-7.6,2.5,-2.65],dist:3.0,az:Math.PI/2,el:.24},
     resultado:{target:[7.6,2.3,-3.7],dist:3.6,az:-Math.PI/2,el:.08}
   };
-  function go(name){if(name==='minhamesa'||name==='janela'){const win=name==='janela';if(fp.on&&fp.k>.5&&!FPP.equals(win?WIN:DESK)){fp.k=0;}FPP.copy(win?WIN:DESK);fp.on=true;fp.base=win?-Math.PI/2:0;fp.gy=fp.base;if(win){fp.gp=-.18;fp.gz=1.05;}else deskCam();
+  function go(name){if(name==='drone'){setDrone(true);return;}drone.on=false;if(name==='minhamesa'||name==='janela'){const win=name==='janela';if(fp.on&&fp.k>.5&&!FPP.equals(win?WIN:DESK)){fp.k=0;}FPP.copy(win?WIN:DESK);fp.on=true;fp.base=win?-Math.PI/2:0;fp.gy=fp.base;if(win){fp.gp=-.18;fp.gz=1.05;}else deskCam();
       if(win){setRain(true);if(!night){night=true;dn.to=1;lamps.forEach(l=>l.toggle(true));const nb=document.getElementById('night');if(nb)nb.textContent='☀ Dia';}if(blindS.to>.5)blindS.to=.035;showInfo('Janela','Noite de chuva sobre a cidade.');}
       else showInfo('Minha mesa','Visão de quem está sentado de frente para o telão. Arraste para olhar em volta.');return;}fp.on=false;const v=views[name];goal.target.set(...v.target);goal.dist=v.dist;goal.el=v.el;goal.az=v.az+Math.PI*2*Math.round((view.az-v.az)/(Math.PI*2));}
   document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
   const CAM={office:'overview',vision:'diretoria',jarvis:'tv',meeting:'reuniao',dayboard:'tarefas',staffboard:'equipe',resultboard:'resultado',coffee:'copa',restroom:'banheiro'};
   addEventListener('message',e=>{const d=e.data||{};if(!d.office3d)return;
-    if(d.view){const v=CAM[d.view]||d.view;if(views[v]||v==='minhamesa'||v==='janela')go(v);}
-    if(d.focus){const a=crew.find(c=>c.name===d.focus);if(a){fp.on=false;goal.target.set(a.x,1.0,a.z);goal.dist=3.6;goal.el=.42;goal.az=a.yaw+.6;showInfo(a.name+' · '+a.role,'Agora: '+a.activity);}}
+    if(d.view){const v=CAM[d.view]||d.view;if(views[v]||v==='minhamesa'||v==='janela'||v==='drone')go(v);}
+    if('drone' in d)setDrone(d.drone);
+    if(d.focus){const a=crew.find(c=>c.name===d.focus);if(a){fp.on=false;drone.on=false;goal.target.set(a.x,1.0,a.z);goal.dist=3.6;goal.el=.42;goal.az=a.yaw+.6;showInfo(a.name+' · '+a.role,'Agora: '+a.activity);}}
     if('rain' in d){setRain(!!d.rain);if(d.rain&&!night){night=true;dn.to=1;lamps.forEach(l=>l.toggle(true));}}
     if('live' in d){document.documentElement.classList.toggle('live',!!d.live);tip.hidden=true;}
     if(d.quality){renderer.setPixelRatio?.(d.quality==='eco'?1:d.quality==='ultra'?Math.min(3,devicePixelRatio):Math.min(devicePixelRatio,2));renderer._size=null;updateCamera();}
@@ -60814,9 +60827,9 @@ async function abrir(){
       if(ltT>(ltvCh===1?.05:.1)&&ltvCh){ltT=0;drawLounge(ltv.ctx,ltvCh,t);ltv.tex.needsUpdate=true;}
       if(clkT>.2){clkT=0;drawClock(clk.ctx);clk.tex.needsUpdate=true;}
     }
-    updateCamera();
+    droneStep(real||0);updateCamera();
     for(const p of pendants){_pv.set(p.g.position.x,p.y,p.g.position.z);const near=camera.position.distanceTo(_pv)<3.1||(fp.k>.5&&Math.abs(p.g.position.x)<2&&p.g.position.z<FPP.z);for(const c of p.g.children)if(!c.isLight)c.visible=!near;}
-    ceiling.visible=fp.k>.35;
+    ceiling.visible=fp.k>.35||drone.on;
     backWall.visible=camera.position.z>-5.8;bathFront.visible=camera.position.z<5.9;leftWall.visible=camera.position.x>-7.8;rightWall.visible=camera.position.x<7.8;
     if(hoverQueued){const [x,y]=hoverQueued;hoverQueued=null;const o=pick3d(x,y);canvas.style.cursor=o?'pointer':'';if(o){tip.hidden=false;tip.textContent=o.userData.act.name;tip.style.left=(x+14)+'px';tip.style.top=(y+14)+'px';}else tip.hidden=true;}
     renderer.render(scene,camera);
