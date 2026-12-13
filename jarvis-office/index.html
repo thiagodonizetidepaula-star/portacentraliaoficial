@@ -477,10 +477,11 @@ const greetQ=[];let greetBusy=false;const greetBanner=document.getElementById('g
 function partOfDay(){const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
 function cleanName(n){return String(n||'').replace(/[<>{}\[\]\\\/#@]/g,'').replace(/\s+/g,' ').trim().slice(0,28)}
 function joinNames(a){return a.length<2?a[0]:a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
-const sayQ=[];
+const sayQ=[],welcomeQ=[];
 function sayVoice(txt,important){const mode=(document.getElementById('ttVoice')||{}).value||'auto';const fish=authSession&&(mode==='fish'||(mode==='auto'&&important));try{if(fish)speakReply(txt,true);else browserVoice(txt)}catch(e){}}
 function pumpGreet(){if(greetBusy)return;let talking=false;try{talking=speaking}catch(e){}
  if(greetQ.length){const names=greetQ.splice(0,3),hi=partOfDay()+', '+joinNames(names)+'!';sayQ.push({prio:3,banner:'👋 '+hi,text:hi+' '+(names.length>1?'Que bom ter vocês aqui na live do Portal Central IA.':'Que bom ter você aqui na live do Portal Central IA.'),important:true});}
+ if(welcomeQ.length){const names=welcomeQ.splice(0,3),many=names.length>1,hi='Bem-vindo'+(many?'s':'')+', '+joinNames(names)+'!';sayQ.push({prio:2,banner:'👋 '+hi,text:hi+' '+partOfDay()+', que bom ter '+(many?'vocês':'você')+' aqui na live do Portal Central IA.',important:false});}
  if(!sayQ.length)return;if(talking){setTimeout(pumpGreet,900);return}
  sayQ.sort((a,b)=>b.prio-a.prio);const it=sayQ.shift();greetBusy=true;greetBanner.textContent=it.banner;greetBanner.classList.add('show');sayVoice(it.text,it.important);
  const dur=Math.min(9000,2500+it.text.length*60);setTimeout(()=>greetBanner.classList.remove('show'),dur-500);setTimeout(()=>{greetBusy=false;pumpGreet()},dur);}
@@ -499,7 +500,7 @@ function ttHandle(type,d){const n=tName(d),pod=partOfDay();
  else if(type==='follow'){ttHello(d);jarvisSay(pod+', '+n+'! Obrigado por seguir o Portal Central IA.','💙 '+n+' começou a seguir',4,true);}
  else if(type==='share'){jarvisSay(n+', obrigado por compartilhar a live!','🔁 '+n+' compartilhou a live',3,false);}
  else if(type==='like'){const k=d.id||d.name,last=ttLiked.get(k)||0;if(Date.now()-last<10*60*1000)return;ttLiked.set(k,Date.now());const first=ttHello(d);jarvisSay(first?pod+', '+n+'! Valeu pelas curtidas!':n+', valeu pelas curtidas!','❤️ '+n+' curtiu a live',2,false);}
- else if(type==='member'){if(!document.getElementById('ttJoin').checked)return;if(!ttHello(d))return;jarvisSay(pod+', '+n+'! Que bom ter você aqui na live.','👋 '+pod+', '+n+'!',1,false);}}
+ else if(type==='member'){if(!document.getElementById('ttJoin').checked)return;if(!ttHello(d))return;if(!welcomeQ.includes(n)&&welcomeQ.length<12)welcomeQ.push(n);pumpGreet();}}
 function ttConnect(user){user=String(user||'').trim().replace(/^@/,'');if(ttES){ttES.close();ttES=null}clearInterval(ttPing);const b=document.getElementById('ttBtn');
  if(!user){b.textContent='TikTok: conectar';return}
  try{localStorage.setItem('pcia-tiktok',user)}catch(e){}
