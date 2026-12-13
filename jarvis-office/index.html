@@ -442,7 +442,11 @@ rSel.onchange=()=>playRadio(rSel.value===''?-1:+rSel.value);
 rVol.oninput=()=>{try{localStorage.setItem('pcia-radio-vol',rVol.value)}catch(e){}};
 try{const v=localStorage.getItem('pcia-radio-vol');if(v)rVol.value=v;const sv=localStorage.getItem('pcia-radio');if(sv!==null){rSel.value=sv;const resume=()=>{removeEventListener('pointerdown',resume,true);if(radioIdx<0&&rSel.value!=='')playRadio(+rSel.value)};addEventListener('pointerdown',resume,true)}}catch(e){}
 // abaixa o rádio quando o Jarvis fala
-setInterval(()=>{let talking=false;try{talking=!!speaking}catch(e){}const target=+rVol.value*(talking?.18:1);radio.volume+= (target-radio.volume)*.35;},120);
+const iOSvol=(()=>{try{const a=new Audio();a.volume=.5;return a.volume===1}catch(e){return false}})();let duckHold=0;
+setInterval(()=>{let talking=false;try{talking=!!speaking}catch(e){}try{if(window.speechSynthesis&&speechSynthesis.speaking)talking=true}catch(e){}
+ if(talking)duckHold=Date.now()+700;const duck=Date.now()<duckHold;
+ if(iOSvol){radio.muted=duck;return}
+ const target=+rVol.value*(duck?.15:1);radio.volume=Math.max(0,Math.min(1,radio.volume+(target-radio.volume)*(duck?.45:.18)));},100);
 /* ---------- modo live ---------- */
 const liveBtn=document.getElementById('liveBtn'),liveExit=document.getElementById('liveExit');let wake=null,lastTap=0;
 async function setLive(on){document.body.classList.toggle('live',on);send({live:on});
